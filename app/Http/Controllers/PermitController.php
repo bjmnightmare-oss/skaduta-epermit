@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Permit;
 use App\Models\PermitType;
-use App\Models\Classes;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -138,7 +137,7 @@ class PermitController extends Controller
         }
 
         // Ambil semua izin dari semua siswa (tanpa batasan kelas)
-        $permits = Permit::with(['student', 'type', 'student.class', 'approver'])
+        $permits = Permit::with(['student', 'type', 'approver'])
             ->orderBy('created_at', 'desc')
             ->get();
 

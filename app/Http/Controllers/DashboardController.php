@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Permit;
-use App\Models\Classes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -36,7 +35,7 @@ class DashboardController extends Controller
             case 'teacher':
                 // Semua guru bisa melihat semua izin
                 $data['permits'] = Permit::where('status', 'pending')
-                    ->with(['student', 'type', 'student.class'])
+                    ->with(['student', 'type'])
                     ->orderBy('created_at', 'desc')
                     ->limit(5)
                     ->get();
@@ -58,7 +57,6 @@ class DashboardController extends Controller
                     'total_students' => \App\Models\User::where('role', 'student')->count(),
                     'pending_permits' => Permit::where('status', 'pending')->count(),
                     'total_teachers' => \App\Models\User::where('role', 'teacher')->count(),
-                    'total_classes' => Classes::count(),
                 ];
                 break;
 

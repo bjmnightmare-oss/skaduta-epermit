@@ -11,7 +11,6 @@ class DatabaseSeeder extends Seeder
     {
         // Hapus data lama
         \App\Models\User::truncate();
-        \App\Models\Classes::truncate();
         \App\Models\PermitType::truncate();
         \App\Models\Permit::truncate();
 
@@ -27,12 +26,6 @@ class DatabaseSeeder extends Seeder
             'phone' => '081234567890'
         ]);
 
-        // Buat kelas
-        $class = \App\Models\Classes::create([
-            'name' => 'XII IPA 1 - SKADUTA',
-            'teacher_id' => $teacher->id
-        ]);
-
         // Buat siswa
         $students = [
             [
@@ -40,7 +33,8 @@ class DatabaseSeeder extends Seeder
                 'email' => 'andi@skaduta.com',
                 'password' => Hash::make('password123'),
                 'role' => 'student',
-                'class_id' => $class->id,
+                'grade' => 'XII',
+                'major' => 'TKJ A',
                 'nisn' => '123456789001',
                 'phone' => '081234567891',
                 'parent_phone' => '081234567892'
@@ -50,7 +44,8 @@ class DatabaseSeeder extends Seeder
                 'email' => 'budi@skaduta.com',
                 'password' => Hash::make('password123'),
                 'role' => 'student',
-                'class_id' => $class->id,
+                'grade' => 'XII',
+                'major' => 'TKJ B',
                 'nisn' => '123456789002',
                 'phone' => '081234567893',
                 'parent_phone' => '081234567894'
@@ -60,7 +55,8 @@ class DatabaseSeeder extends Seeder
                 'email' => 'citra@skaduta.com',
                 'password' => Hash::make('password123'),
                 'role' => 'student',
-                'class_id' => $class->id,
+                'grade' => 'XI',
+                'major' => 'AKL',
                 'nisn' => '123456789003',
                 'phone' => '081234567895',
                 'parent_phone' => '081234567896'

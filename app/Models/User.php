@@ -17,7 +17,6 @@ class User extends Authenticatable
         'role',
         'phone',
         'parent_phone',
-        'class_id',
         'nisn',
         'address',
         'grade',
@@ -37,17 +36,6 @@ class User extends Authenticatable
         ];
     }
 
-    // Relationship dengan kelas (untuk siswa)
-    public function class()
-    {
-        return $this->belongsTo(Classes::class, 'class_id');
-    }
-
-    // Relationship dengan kelas yang diajar (untuk guru)
-    public function teachingClass()
-    {
-        return $this->hasOne(Classes::class, 'teacher_id');
-    }
 
     // Izin yang diajukan siswa
     public function studentPermits()
